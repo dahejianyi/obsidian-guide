@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obsidian 从0-1保姆级教程 · 策略人藏锋</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0e17;--bg-card:#1a1828;--bg-card-hover:#221f35;--purple:#7f5af0;--purple-lt:#a78bfa;--teal:#2cb67d;--orange:#ff8906;--pink:#e53170;--yellow:#f0c24a;--text:#fffffe;--text2:#94a1b2;--text3:#72757e;--border:rgba(255,255,255,.06);--r:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC',sans-serif;line-height:1.85;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+.hero{position:relative;min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 50px;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(circle,rgba(127,90,240,.18) 0%,rgba(44,182,125,.06) 50%,transparent 70%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(127,90,240,.12);border:1px solid rgba(127,90,240,.25);border-radius:100px;padding:8px 20px;font-size:13px;color:var(--purple-lt);margin-bottom:28px;letter-spacing:1px;font-weight:500}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:clamp(32px,5.5vw,56px);font-weight:700;line-height:1.2;margin-bottom:18px;background:linear-gradient(135deg,var(--text) 0%,var(--purple-lt) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:17px;color:var(--text2);max-width:620px;margin-bottom:36px;line-height:1.8}
+.stats{display:flex;gap:32px;flex-wrap:wrap;justify-content:center}
+.stat-n{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--purple-lt)}
+.stat-l{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.toc-s{max-width:900px;margin:0 auto;padding:0 24px 48px}
+.toc-t{font-size:14px;color:var(--text3);text-transform:uppercase;letter-spacing:2px;margin-bottom:20px;text-align:center}
+.toc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.toc-i{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--text2);font-size:13.5px;transition:all .25s}
+.toc-i:hover{border-color:rgba(127,90,240,.3);background:var(--bg-card-hover);color:var(--text)}
+.toc-n{flex-shrink:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;background:rgba(127,90,240,.12);color:var(--purple-lt)}
+.pnav{position:sticky;top:0;z-index:100;background:rgba(15,14,23,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;overflow-x:auto}
+.pnav-in{max-width:960px;margin:0 auto;display:flex}
+.pnav a{flex-shrink:0;padding:13px 12px;font-size:12px;color:var(--text3);text-decoration:none;border-bottom:2px solid transparent;transition:all .3s;white-space:nowrap;font-weight:500}
+.pnav a:hover,.pnav a.active{color:var(--purple-lt);border-bottom-color:var(--purple)}
+.cnt{max-width:820px;margin:0 auto;padding:40px 24px 100px}
+.ch{margin-bottom:80px;scroll-margin-top:60px}
+.ch-h{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.ch-n{flex-shrink:0;width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:18px}
+.c1{background:rgba(127,90,240,.15);color:var(--purple-lt)}.c2{background:rgba(44,182,125,.15);color:var(--teal)}.c3{background:rgba(255,137,6,.15);color:var(--orange)}.c4{background:rgba(229,49,112,.15);color:var(--pink)}.c5{background:rgba(240,194,74,.15);color:var(--yellow)}.c6{background:rgba(127,90,240,.15);color:var(--purple-lt)}.c7{background:rgba(44,182,125,.15);color:var(--teal)}.c8{background:rgba(255,137,6,.15);color:var(--orange)}.c9{background:rgba(229,49,112,.15);color:var(--pink)}.c10{background:rgba(240,194,74,.15);color:var(--yellow)}.c11{background:rgba(127,90,240,.15);color:var(--purple-lt)}.c12{background:rgba(44,182,125,.15);color:var(--teal)}.c13{background:rgba(255,137,6,.15);color:var(--orange)}.c14{background:rgba(229,49,112,.15);color:var(--pink)}
+.ch h2{font-family:'Noto Serif SC',serif;font-size:26px;font-weight:700;line-height:1.3}
+.ch h3{font-size:19px;font-weight:700;margin:36px 0 14px;color:var(--text);padding-left:14px;border-left:3px solid var(--purple)}
+.ch h4{font-size:16px;font-weight:700;margin:24px 0 10px;color:var(--purple-lt)}
+.ch p,.detail-body p{color:var(--text2);margin-bottom:14px;font-size:15.5px}
+.co{border-radius:var(--r);padding:18px 22px;margin:18px 0;border:1px solid}
+.co-t{font-weight:700;font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.co p{margin-bottom:8px;font-size:14.5px}.co p:last-child{margin-bottom:0}
+.tip{background:rgba(44,182,125,.06);border-color:rgba(44,182,125,.2)}.tip .co-t{color:var(--teal)}
+.warn{background:rgba(255,137,6,.06);border-color:rgba(255,137,6,.2)}.warn .co-t{color:var(--orange)}
+.key{background:rgba(127,90,240,.06);border-color:rgba(127,90,240,.2)}.key .co-t{color:var(--purple-lt)}
+.pk{background:rgba(229,49,112,.06);border-color:rgba(229,49,112,.2)}.pk .co-t{color:var(--pink)}
+code{font-family:'JetBrains Mono',monospace;font-size:13px;background:rgba(127,90,240,.12);color:var(--purple-lt);padding:2px 7px;border-radius:5px;white-space:nowrap}
+.kbd{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.12);padding:2px 7px;border-radius:5px;white-space:nowrap;display:inline-block}
+.steps{counter-reset:step;list-style:none;padding:0;margin:14px 0}
+.steps li{counter-increment:step;position:relative;padding:14px 18px 14px 60px;margin-bottom:6px;background:var(--bg-card);border-radius:11px;border:1px solid var(--border);color:var(--text2);font-size:14.5px;transition:all .25s}
+.steps li:hover{background:var(--bg-card-hover);border-color:rgba(127,90,240,.15)}
+.steps li::before{content:counter(step);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:rgba(127,90,240,.15);color:var(--purple-lt);border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;margin:14px 0}
+.si{display:flex;align-items:center;justify-content:space-between;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;transition:all .2s}
+.si:hover{border-color:rgba(127,90,240,.2);background:var(--bg-card-hover)}
+.sl{font-size:13.5px;color:var(--text2)}.sk{display:flex;gap:4px;flex-shrink:0}
+.mde{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--border);margin:14px 0}
+.mde>div{padding:18px}.mdi{background:#16141f;border-right:1px solid var(--border)}.mdo{background:var(--bg-card)}
+.mdl{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:10px;font-weight:500}
+.mde pre{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--purple-lt);line-height:1.7;white-space:pre-wrap}
+.moc{font-size:14px;color:var(--text2);line-height:1.8}
+.moc h1{font-size:20px;color:var(--text);margin-bottom:2px;font-family:'Noto Serif SC',serif}
+.moc h2{font-size:17px;color:var(--text);margin-bottom:2px}
+.moc strong{color:var(--text)}.moc em{font-style:italic;color:var(--purple-lt)}
+.moc ul,.moc ol{padding-left:18px;margin:4px 0}
+.moc a{color:var(--purple-lt);text-decoration:underline}
+.moc blockquote{border-left:3px solid var(--purple);padding-left:12px;color:var(--text3);margin:6px 0}
+.moc table{width:100%;border-collapse:collapse;margin:6px 0;font-size:13px}
+.moc th,.moc td{border:1px solid rgba(255,255,255,.1);padding:6px 10px;text-align:left}
+.moc th{background:rgba(127,90,240,.1);color:var(--text)}
+.moc hr{border:none;border-top:1px solid rgba(255,255,255,.1);margin:8px 0}
+.cb-box{background:rgba(127,90,240,.08);border-left:3px solid var(--purple-lt);padding:8px 12px;border-radius:0 8px 8px 0;margin:6px 0}
+.tree{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;margin:14px 0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9;color:var(--text2)}
+.tree .f{color:var(--orange)}.tree .fi{color:var(--purple-lt)}.tree .cf{color:var(--text3)}
+details{background:var(--bg-card);border:1px solid var(--border);border-radius:11px;margin-bottom:7px;transition:all .3s}
+details:hover{border-color:rgba(127,90,240,.2)}details[open]{border-color:rgba(127,90,240,.3)}
+summary{padding:14px 18px;cursor:pointer;font-weight:500;font-size:14.5px;color:var(--text);list-style:none;display:flex;align-items:center;gap:10px}
+summary::before{content:'▸';font-size:11px;color:var(--purple-lt);transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}summary::-webkit-details-marker{display:none}
+.detail-body{padding:0 18px 14px;color:var(--text2);font-size:14.5px;line-height:1.8}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0}
+.pc{background:var(--bg-card);border:1px solid var(--border);border-radius:13px;padding:18px;transition:all .3s}
+.pc:hover{border-color:rgba(127,90,240,.3);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.pc .pi{font-size:26px;margin-bottom:10px}.pc h4{font-size:14.5px;font-weight:700;margin-bottom:5px;color:var(--text)}.pc p{font-size:12.5px;color:var(--text3);line-height:1.6;margin:0}
+.sc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin:14px 0;transition:all .25s}
+.sc:hover{border-color:rgba(127,90,240,.2)}
+.sc-t{font-size:16px;font-weight:700;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sc p{font-size:14px;color:var(--text2);margin-bottom:8px}
+.sc pre{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--purple-lt);line-height:1.7;white-space:pre-wrap;margin:10px 0 6px;overflow-x:auto}
+.uim{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin:14px 0;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr auto;gap:10px;min-height:240px}
+.uz{border-radius:10px;padding:14px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+.uz .zl{font-weight:700;font-size:13px}.uz .zd{font-size:11.5px;color:var(--text3);line-height:1.5}
+.ul{grid-row:1/4;background:rgba(127,90,240,.08);border:1px solid rgba(127,90,240,.15);color:var(--purple-lt)}
+.ut{grid-column:2;background:rgba(44,182,125,.08);border:1px solid rgba(44,182,125,.15);color:var(--teal)}
+.uc{grid-column:2;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.1);color:var(--text2)}
+.ur{grid-row:1/4;background:rgba(255,137,6,.08);border:1px solid rgba(255,137,6,.15);color:var(--orange)}
+.ub{grid-column:2;background:rgba(229,49,112,.08);border:1px solid rgba(229,49,112,.15);color:var(--pink)}
+.chk{display:inline-block;width:14px;height:14px;border:2px solid var(--text3);border-radius:3px;margin-right:6px;vertical-align:middle}
+.chk.done{background:var(--teal);border-color:var(--teal)}
+.cde{background:rgba(0,0,0,.3);border-radius:8px;padding:12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal);line-height:1.6;margin:6px 0}
+.price-tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+.price-tbl th{background:rgba(127,90,240,.12);color:var(--purple-lt);padding:12px 14px;text-align:left;font-weight:700;border:1px solid var(--border)}
+.price-tbl td{padding:10px 14px;border:1px solid var(--border);color:var(--text2)}
+.price-tbl tr:hover td{background:var(--bg-card-hover)}
+.price-tbl .free-tag{color:var(--teal);font-weight:700}
+.footer{text-align:center;padding:40px 24px;color:var(--text3);font-size:13px;border-top:1px solid var(--border);max-width:820px;margin:0 auto}
+@media(max-width:640px){.mde{grid-template-columns:1fr}.mdi{border-right:none;border-bottom:1px solid var(--border)}.sg{grid-template-columns:1fr}.pg{grid-template-columns:1fr}.uim{grid-template-columns:1fr;grid-template-rows:auto}.ul,.ur{grid-row:auto;grid-column:auto}.ut,.uc,.ub{grid-column:auto}.toc-g{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge"><span>💎</span> 拿来即用+一用就好 · 策略人藏锋</div>
+  <h1>Obsidian 从0-1保姆级教程</h1>
+  <p>0基础也能学会，人机合一管理好自己的知识库，构建自己的系统思维</p>
+  <div class="stats">
+    <div style="text-align:center"><div class="stat-n">14</div><div class="stat-l">完整章节</div></div>
+    <div style="text-align:center"><div class="stat-n">80+</div><div class="stat-l">实操步骤</div></div>
+    <div style="text-align:center"><div class="stat-n">30+</div><div class="stat-l">实际案例</div></div>
+  </div>
+</section>
+
+<!-- TOC -->
+<section class="toc-s">
+  <div class="toc-t">📖 目录总览</div>
+  <div class="toc-g">
+    <a href="#ch1" class="toc-i"><span class="toc-n">01</span>软件定位</a>
+    <a href="#ch2" class="toc-i"><span class="toc-n">02</span>核心优势</a>
+    <a href="#ch3" class="toc-i"><span class="toc-n">03</span>安装与设置</a>
+    <a href="#ch4" class="toc-i"><span class="toc-n">04</span>免费与付费</a>
+    <a href="#ch5" class="toc-i"><span class="toc-n">05</span>界面与基础设置</a>
+    <a href="#ch6" class="toc-i"><span class="toc-n">06</span>Markdown 入门</a>
+    <a href="#ch7" class="toc-i"><span class="toc-n">07</span>核心功能详解</a>
+    <a href="#ch8" class="toc-i"><span class="toc-n">08</span>标签整理体系</a>
+    <a href="#ch9" class="toc-i"><span class="toc-n">09</span>笔记组织方法</a>
+    <a href="#ch10" class="toc-i"><span class="toc-n">10</span>导出与备份</a>
+    <a href="#ch11" class="toc-i"><span class="toc-n">11</span>核心插件推荐</a>
+    <a href="#ch12" class="toc-i"><span class="toc-n">12</span>接入大模型</a>
+    <a href="#ch13" class="toc-i"><span class="toc-n">13</span>Web Clipper</a>
+    <a href="#ch14" class="toc-i"><span class="toc-n">14</span>快捷键与 FAQ</a>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="pnav">
+  <div class="pnav-in">
+    <a href="#ch1">① 定位</a><a href="#ch2">② 优势</a><a href="#ch3">③ 安装</a><a href="#ch4">④ 付费</a><a href="#ch5">⑤ 界面</a><a href="#ch6">⑥ MD</a><a href="#ch7">⑦ 核心</a><a href="#ch8">⑧ 标签</a><a href="#ch9">⑨ 组织</a><a href="#ch10">⑩ 备份</a><a href="#ch11">⑪ 插件</a><a href="#ch12">⑫ AI</a><a href="#ch13">⑬ 剪藏</a><a href="#ch14">⑭ FAQ</a>
+  </div>
+</nav>
+
+<main class="cnt">
+
+<!-- ============================================================ -->
+<!-- CH1 软件定位 -->
+<!-- ============================================================ -->
+<section class="ch" id="ch1">
+<div class="ch-h"><div class="ch-n c1">01</div><h2>软件定位：Obsidian 到底是什么？</h2></div>
+
+<h3>一句话定位</h3>
+<p>Obsidian 是一款<strong>完全免费、数据存在本地、支持双向链接</strong>的个人知识管理软件。它不是一个简单的记事本，而是你的<strong>"第二大脑"操作系统</strong>——帮你把碎片化的想法、知识、灵感编织成一张互相联系的网。</p>
+
+<div class="co key">
+  <div class="co-t">🎯 它的核心身份</div>
+  <p><strong>本地优先的个人知识库</strong>。所有笔记以 <code>.md</code>（Markdown 纯文本）形式保存在你电脑上的文件夹里。没有云端数据库，不绑定账号，不依赖任何服务器。即使 Obsidian 公司明天消失，你的笔记依然完好地躺在那里，用记事本都能打开。</p>
+</div>
+
+<h3>它能帮你做什么？</h3>
+<div class="pg">
+  <div class="pc"><div class="pi">📝</div><h4>日常笔记</h4><p>会议记录、灵感随笔、工作日志、每日复盘</p></div>
+  <div class="pc"><div class="pi">📖</div><h4>读书笔记</h4><p>摘录、批注、读后感，并与其他知识关联</p></div>
+  <div class="pc"><div class="pi">🎓</div><h4>学习笔记</h4><p>课程笔记、知识点整理、考试复习体系</p></div>
+  <div class="pc"><div class="pi">📋</div><h4>项目管理</h4><p>任务追踪、看板、项目文档、进度记录</p></div>
+  <div class="pc"><div class="pi">✍️</div><h4>写作创作</h4><p>博客文章、小说大纲、论文草稿</p></div>
+  <div class="pc"><div class="pi">🧠</div><h4>个人知识库</h4><p>把你所学的一切系统化，变成可检索的"第二大脑"</p></div>
+</div>
+
+<h3>和其他笔记软件有什么不同？</h3>
+<div class="mde">
+  <div class="mdi"><div class="mdl">📊 对比维度</div>
+<pre>数据存储：
+  Obsidian → 本地文件夹
+  Notion   → 云端服务器
+  印象笔记 → 云端服务器
+
+离线使用：
+  Obsidian → 完全支持
+  Notion   → 功能有限
+  印象笔记 → 部分支持
+
+费用：
+  Obsidian → 个人免费
+  Notion   → 免费版有限制
+  印象笔记 → 免费版有限制
+
+灵活度：
+  Obsidian → 极高（插件生态）
+  Notion   → 高（内置模块）
+  印象笔记 → 较低</pre>
+  </div>
+  <div class="mdo"><div class="mdl">🏆 总结</div><div class="moc">
+    <p><strong>选 Obsidian 如果你：</strong></p>
+    <ul><li>在意数据安全和隐私</li><li>喜欢折腾、定制工具</li><li>需要建立知识之间的联系</li><li>需要离线使用</li><li>不想被平台绑架</li></ul>
+    <p style="margin-top:12px"><strong>可能不适合如果你：</strong></p>
+    <ul><li>需要多人实时协作（选 Notion）</li><li>完全不想学任何新东西（选备忘录）</li></ul>
+  </div></div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH2 核心优势 -->
+<!-- ============================================================ -->
+<section class="ch" id="ch2">
+<div class="ch-h"><div class="ch-n c2">02</div><h2>核心优势：为什么选 Obsidian？</h2></div>
+
+<div class="co key">
+  <div class="co-t">💡 六大核心优势</div>
+  <p><strong>① 数据 100% 属于你</strong> — 所有笔记保存在你电脑本地的文件夹里，是普通的 <code>.md</code> 文本文件。不绑定账号、不上传云端、不怕公司倒闭。用任何文本编辑器都能打开。</p>
+  <p><strong>② 双向链接 + 关系图谱</strong> — 笔记之间可以互相引用，引用是双向的。你能看到"哪些笔记引用了当前笔记"。配合关系图谱，知识体系一目了然。这是 Obsidian 区别于所有传统笔记工具的灵魂功能。</p>
+  <p><strong>③ 高度可定制</strong> — 2000+ 社区插件和 200+ 主题，可以改造成日记本、写作工具、任务管理器、数据库……你想要什么形态，它就能变成什么形态。</p>
+  <p><strong>④ 速度极快</strong> — 本地纯文本文件，打开和搜索极快，几万篇笔记也不卡。不像云端笔记工具那样受网络速度制约。</p>
+  <p><strong>⑤ 完全免费</strong> — 个人使用免费，没有功能限制、没有广告。只有两个可选付费服务（同步和发布），不买完全不影响使用。</p>
+  <p><strong>⑥ AI 时代的完美搭档</strong> — 通过插件可以接入 DeepSeek、ChatGPT、Claude 等大模型，让 AI 直接读取你的笔记库回答问题，实现真正的"人机合一"知识管理。</p>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH3 安装与设置 -->
+<!-- ============================================================ -->
+<section class="ch" id="ch3">
+<div class="ch-h"><div class="ch-n c3">03</div><h2>安装与设置</h2></div>
+
+<h3>3.1 下载 Obsidian</h3>
+<ol class="steps">
+  <li>打开浏览器，地址栏输入 <code>https://obsidian.md</code> 回车</li>
+  <li>页面会自动识别你的系统（Windows / macOS / Linux），显示一个紫色的 <strong>"Download"</strong> 按钮</li>
+  <li>点击下载按钮。Windows 下载 <code>.exe</code> 文件，macOS 下载 <code>.dmg</code> 文件</li>
+  <li><strong>Windows 用户</strong>：双击 <code>.exe</code>，弹出安装向导，直接点"安装"</li>
+  <li><strong>macOS 用户</strong>：双击 <code>.dmg</code>，把 Obsidian 图标拖到 Applications 文件夹</li>
+  <li>安装完成！找到 Obsidian 图标，双击打开</li>
+</ol>
+
+<div class="co tip">
+  <div class="co-t">📱 手机端安装</div>
+  <p><strong>iPhone / iPad</strong>：App Store 搜索 "Obsidian"，认准紫色宝石图标，免费下载。</p>
+  <p><strong>Android</strong>：Google Play 搜索 "Obsidian"，或官网下载 APK。</p>
+  <p>建议先在电脑上熟悉操作，再用手机端做轻量补充。</p>
+</div>
+
+<h3>3.2 设置语言为中文</h3>
+<ol class="steps">
+  <li>点击左下角 <strong>齿轮图标 ⚙️</strong>（Settings）</li>
+  <li>左侧找到 <strong>"About"</strong></li>
+  <li>找到 <strong>"Language"</strong>，下拉选择 <strong>"简体中文"</strong></li>
+  <li>重启 Obsidian 后界面变为中文</li>
+</ol>
+
+<h3>3.3 创建仓库 & 存储位置选择</h3>
+<div class="co key">
+  <div class="co-t">📦 什么是仓库（Vault）？</div>
+  <p><strong>仓库 = 一个文件夹 = 你所有笔记的"家"。</strong></p>
+  <p>你选一个文件夹作为仓库，所有笔记、图片、附件都存在这里。Obsidian 不会往别的地方存东西。</p>
+  <p>你可以有多个仓库（如"个人""工作"分开），但新手<strong>建议先用一个</strong>。</p>
+</div>
+
+<ol class="steps">
+  <li>在欢迎页点击 <strong>"Create new vault"（创建新仓库）</strong></li>
+  <li><strong>Vault name</strong>：输入名字，如 <code>我的笔记</code> 或 <code>MyNotes</code></li>
+  <li><strong>Location</strong>：点击"Browse"选路径（下面有推荐）</li>
+  <li>点击 <strong>"Create"</strong>，完成！</li>
+</ol>
+
+<div class="co warn">
+  <div class="co-t">⚠️ 存储位置推荐</div>
+  <p><strong>Windows</strong>：<code>D:\我的笔记</code> 或 <code>Documents\我的笔记</code>。不要放 C 盘根目录或"下载"文件夹。</p>
+  <p><strong>macOS</strong>：<code>~/Documents/我的笔记</code>。如果要用 iCloud 同步，就放在 iCloud Drive 目录下。</p>
+  <p><strong>关键原则</strong>：选一个稳定、不会误删、容易找到的位置。</p>
+</div>
+
+<h3>3.4 同步方案（以苹果生态为例）</h3>
+<p>Obsidian 笔记保存在本地，如果需要多设备使用（比如 Mac + iPhone），就需要配置同步。</p>
+
+<h4>方案 A：iCloud 同步（苹果用户首选，免费）</h4>
+<ol class="steps">
+  <li><strong>Mac 端</strong>：创建仓库时，把位置选在 <code>iCloud Drive</code> 目录下（如 <code>iCloud Drive/Obsidian/我的笔记</code>）</li>
+  <li><strong>iPhone / iPad 端</strong>：安装 Obsidian 后，打开 App → 选择 <strong>"Open folder as vault"</strong> → 选择 iCloud Drive 中的同名文件夹</li>
+  <li>等待 iCloud 自动同步完成，两边的笔记就通了</li>
+</ol>
+<div class="co tip">
+  <div class="co-t">✅ iCloud 同步注意事项</div>
+  <p>① 确保 Mac 和 iPhone 登录同一个 Apple ID 且 iCloud Drive 已开启。</p>
+  <p>② 不要同时在两台设备编辑同一篇笔记，避免冲突。</p>
+  <p>③ 首次同步可能需要几分钟，之后基本是实时的。</p>
+  <p>④ 有大量附件时，iPhone 端可能需要等待下载完成。</p>
+</div>
+
+<h4>方案 B：Obsidian Sync（官方付费，$4-5/月）</h4>
+<p>最省心的方案。端到端加密、版本历史、全平台支持。设置 → 核心插件 → 开启"同步" → 登录即可。适合不想折腾、预算允许的用户。</p>
+
+<h4>方案 C：其他平台同步</h4>
+<p><strong>OneDrive</strong>：Windows + Android 用户适用，把仓库放在 OneDrive 同步目录下。</p>
+<p><strong>Google Drive</strong>：跨平台可用，Android 需配合 FolderSync 等工具。</p>
+<p><strong>Git 同步</strong>：安装 Obsidian Git 插件，免费、完整版本历史，需要一定 Git 基础。程序员推荐。</p>
+
+<div class="co warn">
+  <div class="co-t">⚠️ 同步铁律</div>
+  <p>① <strong>只选一种方案</strong>，不要混用（如 iCloud + OneDrive 同时开），会出冲突。</p>
+  <p>② 不要同时在两台设备编辑同一篇笔记。</p>
+  <p>③ 定期备份（后面第 10 章会详细讲）。</p>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH4 免费与付费 -->
+<!-- ============================================================ -->
+<section class="ch" id="ch4">
+<div class="ch-h"><div class="ch-n c4">04</div><h2>免费与付费方案的区别</h2></div>
+
+<p>很多人纠结"Obsidian 到底免不免费"，这里一次讲清楚。</p>
+
+<h3>一句话结论</h3>
+<div class="co key">
+  <div class="co-t">💡 核心结论</div>
+  <p>Obsidian 的<strong>软件本身完全免费</strong>，所有功能、所有插件、所有主题，一分钱不花就能用。付费项只有两个可选的"增值服务"——<strong>Sync（同步）</strong>和 <strong>Publish（发布）</strong>，不买完全不影响你使用 Obsidian 的任何功能。</p>
+</div>
+
+<h3>完整价格对比表</h3>
+<table class="price-tbl">
+  <thead>
+    <tr><th>项目</th><th>价格</th><th>功能说明</th><th>你需要买吗？</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Obsidian 软件</strong></td>
+      <td class="free-tag">免费</td>
+      <td>全部核心功能、社区插件、主题、无限笔记、无限仓库</td>
+      <td>不需要，直接用</td>
+    </tr>
+    <tr>
+      <td><strong>Sync 标准版</strong></td>
+      <td>$4/月（年付）<br>$5/月（月付）</td>
+      <td>1 个同步仓库、1GB 存储、1 个月版本历史、端到端加密、无限设备</td>
+      <td>如果你有多台设备且不想折腾 iCloud/OneDrive 等免费方案</td>
+    </tr>
+    <tr>
+      <td><strong>Sync Plus 版</strong></td>
+      <td>$8/月（年付）</td>
+      <td>10 个同步仓库、10GB 存储、12 个月版本历史、共享仓库</td>
+      <td>重度用户、多个仓库需要同步</td>
+    </tr>
+    <tr>
+      <td><strong>Publish</strong></td>
+      <td>$8/月（年付）<br>$10/月（月付）</td>
+      <td>把笔记发布成网站，支持自定义域名、图谱视图、密码保护</td>
+      <td>只有你想把笔记公开发布到互联网时才需要</td>
+    </tr>
+    <tr>
+      <td><strong>Catalyst</strong></td>
+      <td>$25 一次性</td>
+      <td>支持开发者的"打赏"，获得内测资格和社区徽章</td>
+      <td>纯粹自愿支持，不包含任何功能</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="co tip">
+  <div class="co-t">✅ 省钱建议</div>
+  <p><strong>学生 / 教职员工 / 非营利组织</strong>可享受 Sync 和 Publish <strong>40% 折扣</strong>。</p>
+  <p><strong>苹果用户</strong>：用 iCloud 同步 = 免费解决多设备问题，完全不需要买 Sync。</p>
+  <p><strong>技术用户</strong>：用 Git 同步 = 免费 + 版本历史，比 Sync 标准版还强。</p>
+  <p><strong>绝大多数人</strong>：一分钱不花就能用好 Obsidian 的所有核心功能。</p>
+</div>
+
+<div class="co warn">
+  <div class="co-t">⚠️ 商业使用说明</div>
+  <p>从 2026 年起，Obsidian 已取消商业许可证要求，<strong>商业用途也完全免费</strong>。之前要求公司用户每人 $50/年的商业许可证已经不再需要。</p>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH5 界面与基础设置 -->
+<!-- ============================================================ -->
+<section class="ch" id="ch5">
+<div class="ch-h"><div class="ch-n c5">05</div><h2>界面全解析与基础设置</h2></div>
+
+<p>第一次打开可能会觉得陌生。别怕，一个个认识。Obsidian 的界面分为<strong>五个核心区域</strong>。</p>
+
+<h3>5.1 界面总览</h3>
+<div class="uim">
+  <div class="uz ul"><div class="zl">左侧边栏</div><div class="zd">文件管理器<br>搜索<br>书签<br>等功能图标</div></div>
+  <div class="uz ut"><div class="zl">标签栏</div><div class="zd">打开的笔记标签页<br>可同时打开多个</div></div>
+  <div class="uz uc"><div class="zl">编辑区（主区域）</div><div class="zd">写笔记和阅读笔记的地方<br>占据最大面积</div></div>
+  <div class="uz ur"><div class="zl">右侧边栏</div><div class="zd">反向链接<br>大纲<br>标签列表<br>关系图谱</div></div>
+  <div class="uz ub"><div class="zl">状态栏</div><div class="zd">字数统计 · 行号等信息</div></div>
+</div>
+
+<h3>5.2 各区域详细说明</h3>
+
+<h4>① 左侧边栏（功能区 Ribbon）</h4>
+<p>最左边一竖排小图标叫<strong>功能区（Ribbon）</strong>，点击切换右边面板的内容：</p>
+<ol class="steps">
+  <li><strong>文件管理器</strong>（文件夹图标）— 你仓库里所有的笔记和文件夹，像电脑资源管理器</li>
+  <li><strong>搜索</strong>（放大镜）— 全局搜索所有笔记内容</li>
+  <li><strong>书签</strong>（星号）— 收藏常用笔记，快速访问</li>
+  <li><strong>关系图谱</strong> — 查看笔记之间的链接关系（双向链接的可视化）</li>
+  <li><strong>命令面板</strong> — 搜索并执行各种命令（万能搜索框，记住它！）</li>
+</ol>
+<div class="co tip">
+  <div class="co-t">✅ 小技巧</div>
+  <p>拖动边缘可调整宽度。觉得占地方可按 <span class="kbd">Ctrl</span>/<span class="kbd">Cmd</span>+<span class="kbd">B</span> 隐藏/显示。</p>
+</div>
+
+<h4>② 编辑区（中间主区域）</h4>
+<p>Obsidian 有三种编辑模式：</p>
+<ol class="steps">
+  <li><strong>实时预览（Live Preview）</strong>— 默认模式。输入 Markdown 时实时渲染，<strong>推荐新手使用</strong></li>
+  <li><strong>源码模式（Source Mode）</strong>— 不渲染，显示原始 Markdown 代码，适合熟练用户</li>
+  <li><strong>阅读模式（Reading View）</strong>— 纯展示，不能编辑。回顾笔记时使用</li>
+</ol>
+<p>切换方式：点右上角"书本"图标，或按 <span class="kbd">Ctrl</span>/<span class="kbd">Cmd</span>+<span class="kbd">E</span></p>
+
+<h4>③ 右侧边栏</h4>
+<ol class="steps">
+  <li><strong>反向链接（Backlinks）</strong>— 所有引用了当前笔记的其他笔记。双向链接的核心！</li>
+  <li><strong>出链（Outgoing links）</strong>— 当前笔记链接到的所有其他笔记</li>
+  <li><strong>大纲（Outline）</strong>— 当前笔记的标题结构，点击可跳转</li>
+  <li><strong>标签面板（Tags）</strong>— 所有用到的标签及数量</li>
+</ol>
+
+<h4>④ 标签栏 & 分屏</h4>
+<p>和浏览器一样，可同时打开多个笔记。右键标签页可"向右拆分""向下拆分"实现分屏，一边看资料一边做笔记。</p>
+
+<h3>5.3 新手必调设置</h3>
+<p>打开设置（<span class="kbd">Ctrl</span>/<span class="kbd">Cmd</span>+<span class="kbd">,</span>），以下几项建议立刻调整：</p>
+
+<h4>编辑器设置</h4>
+<ol class="steps">
+  <li><strong>默认编辑模式</strong> → 选"实时预览"（Live Preview）</li>
+  <li><strong>拼写检查</strong> → 中文用户建议关掉（会误标中文）</li>
+  <li><strong>显示行号</strong> → 建议开启，方便定位</li>
+  <li><strong>可读行宽</strong> → 建议开启，阅读更舒适</li>
+</ol>
+
+<h4>文件与链接设置</h4>
+<ol class="steps">
+  <li><strong>新笔记存放位置</strong> → "指定文件夹"，设为"收集箱"或"Inbox"</li>
+  <li><strong>附件存放位置</strong> → "指定文件夹"，设为"附件"或"Attachments"</li>
+  <li><strong>删除行为</strong> → "移至系统回收站"（误删可恢复）</li>
+  <li><strong>自动更新内部链接</strong> → 开启（重命名笔记时链接自动跟着变）</li>
+</ol>
+
+<h4>外观设置</h4>
+<ol class="steps">
+  <li><strong>主题</strong> → 推荐 Minimal、AnuPpuccin、Blue Topaz、Things（先用默认也行）</li>
+  <li><strong>字体大小</strong> → 16-18px 较舒适</li>
+  <li><strong>深色/浅色</strong> → 个人喜好，跟随系统也行</li>
+</ol>
+
+<h4>核心插件</h4>
+<ol class="steps">
+  <li><strong>建议开启</strong>：日记、模板、大纲、书签、标签面板、反向链接</li>
+  <li><strong>按需开启</strong>：白板（Canvas）、录音、幻灯片</li>
+</ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH6 Markdown 入门 -->
+<!-- ============================================================ -->
+<section class="ch" id="ch6">
+<div class="ch-h"><div class="ch-n c6">06</div><h2>Markdown 入门指南</h2></div>
+
+<p>Obsidian 用 <strong>Markdown</strong> 来写笔记——在文字旁加几个符号就能实现格式。比 Word 的菜单按钮更快，学会之后效率翻倍。</p>
+
+<div class="co key">
+  <div class="co-t">🎯 核心思路</div>
+  <p>用纯文本写，但渲染出来很好看。即使不渲染，原始文本也可读。</p>
+</div>
+
+<h3>6.1 标题</h3>
+<p>用 <code>#</code> 开头 + 空格 + 文字。<code>#</code> 的数量 = 标题级别。</p>
+<div class="mde">
+  <div class="mdi"><div class="mdl">✏️ 你写的</div>
+<pre># 一级标题（最大）
+## 二级标题
+### 三级标题
+#### 四级标题</pre></div>
+  <div class="mdo"><div class="mdl">👁️ 渲染效果</div><div class="moc">
+    <h1>一级标题（最大）</h1><h2>二级标题</h2><p style="font-size:15px;font-weight:700;margin-bottom:2px">三级标题</p><p style="font-size:14px;font-weight:700;">四级标题</p>
+  </div></div>
+</div>
+
+<h3>6.2 文字格式</h3>
+<div class="mde">
+  <div class="mdi"><div class="mdl">✏️ 你写的</div>
+<pre>**加粗文字**
+*斜体文字*
+***加粗+斜体***
+~~删除线~~
+==高亮标记==
+`行内代码`</pre></div>
+  <div class="mdo"><div class="mdl">👁️ 渲染效果</div><div class="moc">
+    <p><strong>加粗文字</strong></p><p><em>斜体文字</em></p><p><strong><em>加粗+斜体</em></strong></p><p><s>删除线</s></p><p><mark style="background:rgba(240,194,74,.3);padding:1px 4px;border-radius:3px">高亮标记</mark></p><p><code>行内代码</code></p>
+  </div></div>
+</div>
+
+<h3>6.3 列表 & 待办</h3>
+<div class="mde">
+  <div class="mdi"><div class="mdl">✏️ 你写的</div>
+<pre>无序列表：
+- 苹果
+- 香蕉
+  - 小香蕉（缩进=子项）
+- 橘子
+
+有序列表：
+1. 第一步
+2. 第二步
+3. 第三步
+
+待办清单：
+- [ ] 还没做的事
+- [x] 已完成的事</pre></div>
+  <div class="mdo"><div class="mdl">👁️ 渲染效果</div><div class="moc">
+    <p>无序列表：</p>
+    <ul><li>苹果</li><li>香蕉<ul><li>小香蕉（缩进=子项）</li></ul></li><li>橘子</li></ul>
+    <p>有序列表：</p><ol><li>第一步</li><li>第二步</li><li>第三步</li></ol>
+    <p>待办清单：</p>
+    <p><span class="chk"></span> 还没做的事</p><p><span class="chk done"></span> 已完成的事</p>
+  </div></div>
+</div>
+
+<h3>6.4 引用、分隔线、表格</h3>
+<div class="mde">
+  <div class="mdi"><div class="mdl">✏️ 你写的</div>
+<pre>> 这是一段引用文字
+>> 嵌套引用
+
+---
+
+| 姓名 | 年龄 | 城市 |
+|------|------|------|
+| 小明 | 25   | 北京 |
+| 小红 | 23   | 上海 |</pre></div>
+  <div class="mdo"><div class="mdl">👁️ 渲染效果</div><div class="moc">
+    <blockquote>这是一段引用文字<blockquote style="margin-top:4px">嵌套引用</blockquote></blockquote>
+    <hr>
+    <table><thead><tr><th>姓名</th><th>年龄</th><th>城市</th></tr></thead><tbody><tr><td>小明</td><td>25</td><td>北京</td></tr><tr><td>小红</td><td>23</td><td>上海</td></tr></tbody></table>
+  </div></div>
+</div>
+
+<h3>6.5 链接与图片</h3>
+<div class="mde">
+  <div class="mdi"><div class="mdl">✏️ 你写的</div>
+<pre>外部链接：
+[Obsidian 官网](https://obsidian.md)
+
+内部链接（Obsidian 专属）：
+[[另一篇笔记]]
+[[笔记名|显示别的文字]]
+[[笔记名#某个标题]]
+
+插入图片：
+![描述](图片路径.png)
+![[图片.png]]
+
+直接拖拽/粘贴图片更方便！</pre></div>
+  <div class="mdo"><div class="mdl">👁️ 渲染效果</div><div class="moc">
+    <p><a href="#">Obsidian 官网</a></p>
+    <p><a href="#" style="color:var(--teal)">另一篇笔记</a><br><a href="#" style="color:var(--teal)">显示别的文字</a><br><a href="#" style="color:var(--teal)">笔记名 › 某个标题</a></p>
+    <p>图片会直接嵌入显示在笔记中</p>
+  </div></div>
+</div>
+
+<h3>6.6 Obsidian 专属语法：Callout 提示框</h3>
+<div class="mde">
+  <div class="mdi"><div class="mdl">✏️ Obsidian 专属</div>
+<pre>> [!tip] 小技巧
+> 这里写提示内容
+
+> [!warning] 注意
+> 这里写警告内容
+
+> [!info] 信息
+> 这里写补充信息
+
+嵌入另一篇笔记：
+![[另一篇笔记]]
+
+脚注：
+这是文字[^1]
+[^1]: 这是脚注内容</pre></div>
+  <div class="mdo"><div class="mdl">👁️ 渲染效果</div><div class="moc">
+    <div class="cb-box" style="border-left-color:var(--teal)"><strong style="color:var(--teal)">💡 小技巧</strong><br>这里写提示内容</div>
+    <div class="cb-box" style="border-left-color:var(--orange);background:rgba(255,137,6,.06)"><strong style="color:var(--orange)">⚠️ 注意</strong><br>这里写警告内容</div>
+    <div class="cb-box"><strong style="color:var(--purple-lt)">ℹ️ 信息</strong><br>这里写补充信息</div>
+  </div></div>
+</div>
+
+<div class="co tip">
+  <div class="co-t">✅ 给纯小白的建议</div>
+  <p>先记住 5 个最常用的就行：① <code>#</code> 标题 ② <code>**加粗**</code> ③ <code>- 列表</code> ④ <code>[[双向链接]]</code> ⑤ <code>- [ ] 待办</code>。用几天就变成肌肉记忆了。</p>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH7 核心功能详解 -->
+<!-- ============================================================ -->
+<section class="ch" id="ch7">
+<div class="ch-h"><div class="ch-n c7">07</div><h2>核心功能详解</h2></div>
+
+<h3>7.1 创建和管理笔记</h3>
+<ol class="steps">
+  <li><strong>快捷键</strong>：<span class="kbd">Ctrl</span>/<span class="kbd">Cmd</span>+<span class="kbd">N</span> 立即新建（最推荐）</li>
+  <li><strong>左侧边栏</strong>：点"新建笔记"图标</li>
+  <li><strong>双向链接创建</strong>：输入 <code>[[新笔记名]]</code>，点击链接自动创建（超方便！）</li>
+  <li><strong>重命名</strong>：右键 → "重命名"。改名后所有引用链接自动更新</li>
+</ol>
+
+<h3>7.2 双向链接（最核心功能！）</h3>
+<div class="co key">
+  <div class="co-t">🔗 什么是双向链接？</div>
+  <p><strong>单向链接</strong>（网页超链接）：A 链接到 B，B 不知道 A 的存在。</p>
+  <p><strong>双向链接</strong>：A 链接到 B，<strong>B 也能自动看到 A 引用了它</strong>。不需要在 B 里手动添加。这就是 Obsidian 的灵魂。</p>
+</div>
+
+<div class="sc">
+  <div class="sc-t">📖 实际场景演示</div>
+  <p>假设你有三篇笔记：</p>
+<pre>📄 线性代数.md
+矩阵在 [[机器学习]] 中广泛使用...
+
+📄 机器学习.md
+机器学习需要 [[线性代数]] 和 [[概率论]]...
+
+📄 概率论.md
+贝叶斯定理在 [[机器学习]] 中非常关键...</pre>
+  <p>打开 <code>机器学习.md</code>，右侧<strong>反向链接</strong>面板自动显示：</p>
+  <p>⬅️ <strong>被引用于：</strong>线性代数.md、概率论.md — 知识关系自动浮现！</p>
+</div>
+
+<h4>双向链接的高级用法</h4>
+<ol class="steps">
+  <li><code>[[笔记名]]</code> — 基本链接</li>
+  <li><code>[[笔记名|显示文字]]</code> — 链接但显示不同文字</li>
+  <li><code>[[笔记名#标题]]</code> — 链接到具体标题</li>
+  <li><code>![[笔记名]]</code> — 嵌入，把另一篇笔记的内容直接显示在当前位置</li>
+</ol>
+
+<h3>7.3 关系图谱（Graph View）</h3>
+<p>按 <span class="kbd">Ctrl</span>/<span class="kbd">Cmd</span>+<span class="kbd">G</span> 打开全局关系图谱：</p>
+<ol class="steps">
+  <li>每个<strong>点</strong> = 一篇笔记，<strong>线条</strong> = 笔记间的链接</li>
+  <li>被引用越多的笔记，节点越大</li>
+  <li>孤立的点 = 没和其他笔记建立联系（提示你去补链接）</li>
+  <li>可以缩放、拖拽、点击跳转、按标签筛选颜色</li>
+</ol>
+
+<h3>7.4 搜索功能</h3>
+<p><span class="kbd">Ctrl</span>/<span class="kbd">Cmd</span>+<span class="kbd">Shift</span>+<span class="kbd">F</span> 打开全局搜索：</p>
+<div class="sg">
+  <div class="si"><span class="sl">搜索标签</span><span class="kbd">tag:#标签名</span></div>
+  <div class="si"><span class="sl">搜索文件名</span><span class="kbd">file:关键词</span></div>
+  <div class="si"><span class="sl">搜索路径</span><span class="kbd">path:文件夹名</span></div>
+  <div class="si"><span class="sl">排除关键词</span><span class="kbd">-排除词</span></div>
+  <div class="si"><span class="sl">精确匹配</span><span class="kbd">"完整短语"</span></div>
+</div>
+
+<h3>7.5 日记功能</h3>
+<ol class="steps">
+  <li>设置 → 核心插件 → 开启 <strong>"日记"</strong></li>
+  <li>设置日记保存文件夹和命名格式（默认 <code>YYYY-MM-DD</code>）</li>
+  <li>点击左侧日历图标，一键创建/打开今天日记</li>
+</ol>
+
+<div class="sc">
+  <div class="sc-t">📅 日记模板示例</div>
+<pre># {{date}} 日记
+
+## 🌅 今日计划
+- [ ] 
+- [ ] 
+
+## 📝 工作记录
+
+
+## 💡 灵感和想法
+
+
+## 🌙 今日反思
+今天最有价值的事：
+今天可以改进的地方：</pre>
+</div>
+
+<h3>7.6 Canvas 白板</h3>
+<p>无限画布上自由排列笔记、图片、文本卡片，用线条连接。适合头脑风暴和项目规划。</p>
+<ol class="steps">
+  <li>文件管理器右键 → "新建 Canvas"</li>
+  <li>双击空白处添加文本卡片</li>
+  <li>从文件管理器拖拽笔记到画布</li>
+  <li>从卡片边缘拖出线条连接卡片</li>
+</ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH8 标签整理 -->
+<!-- ============================================================ -->
+<section class="ch" id="ch8">
+<div class="ch-h"><div class="ch-n c8">08</div><h2>标签整理体系</h2></div>
+
+<p>标签是 Obsidian 中除了双向链接之外最重要的组织工具。输入 <code>#标签名</code>（<code>#</code> 紧接文字，无空格）即可创建标签。</p>
+
+<div class="co warn">
+  <div class="co-t">⚠️ 标签 vs 标题的区分</div>
+  <p><code># 标题</code>（<code>#</code> 后<strong>有空格</strong>）= Markdown 标题</p>
+  <p><code>#标签</code>（<code>#</code> 后<strong>紧跟文字</strong>）= Obsidian 标签</p>
+</div>
+
+<h3>8.1 标签基本用法</h3>
+<div class="sc">
+  <div class="sc-t">🏷️ 标签使用示例</div>
+<pre>读了《原子习惯》第三章 #读书笔记 #习惯养成
+
+关键收获：
+- 习惯的形成由四步组成 #重要
+- 环境设计比意志力更有效 #实用技巧</pre>
+</div>
+
+<h3>8.2 嵌套标签（分层分类的利器）</h3>
+<p>用 <code>/</code> 创建层级标签，让分类更精细：</p>
+<div class="sc">
+  <div class="sc-t">📂 嵌套标签体系示例</div>
+<pre>#读书/心理学
+#读书/历史
+#读书/商业
+#项目/工作/Q2复盘
+#项目/个人/博客
+#状态/进行中
+#状态/已完成
+#状态/待整理</pre>
+</div>
+
+<h3>8.3 标签命名规范</h3>
+<div class="co key">
+  <div class="co-t">💡 推荐规范</div>
+  <p><strong>统一语言</strong>：全用中文或全用英文，不要混用。中文更直观，英文更简洁。</p>
+  <p><strong>统一大小写</strong>：英文标签统一用小写（如 <code>#book</code> 而不是 <code>#Book</code>）。</p>
+  <p><strong>避免过细</strong>：标签太细等于没有标签。控制在 3 层以内。</p>
+  <p><strong>定期清理</strong>：打开右侧"标签面板"，检查只用了 1 次的标签，考虑合并或删除。</p>
+</div>
+
+<h3>8.4 标签 vs 文件夹 vs 链接：怎么选？</h3>
+<div class="pg">
+  <div class="pc"><div class="pi">📁</div><h4>文件夹</h4><p>管<strong>物理位置</strong>（大分类）。一篇笔记只能放一个文件夹。适合"日记""模板""附件"等明确分类。</p></div>
+  <div class="pc"><div class="pi">🏷️</div><h4>标签</h4><p>管<strong>属性分类</strong>（可多个）。一篇笔记可以有多个标签。适合"状态""类型""主题"等维度。</p></div>
+  <div class="pc"><div class="pi">🔗</div><h4>双向链接</h4><p>管<strong>知识关系</strong>。表达"这个概念和那个概念有关"。适合建立知识网络。</p></div>
+</div>
+<p><strong>三者不互斥，应该同时使用。</strong>文件夹给笔记一个"家"，标签给它贴上多维标识，链接把它和其他知识联系起来。</p>
+
+<h3>8.5 Properties 中的标签</h3>
+<p>除了在正文中写标签，还可以在笔记顶部的 Properties（属性）中统一管理标签：</p>
+<div class="sc">
+  <div class="sc-t">🏷️ Properties 中添加标签</div>
+<pre>---
+tags:
+  - 读书笔记
+  - 心理学
+  - 已读完
+author: 丹尼尔·卡尼曼
+rating: ⭐⭐⭐⭐⭐
+date: 2025-01-15
+---
+
+# 《思考，快与慢》读书笔记
+...</pre>
+</div>
+<p>Properties 中的标签可以被搜索和 Dataview 插件查询，更适合结构化管理。</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH9 笔记组织方法 -->
+<!-- ============================================================ -->
+<section class="ch" id="ch9">
+<div class="ch-h"><div class="ch-n c9">09</div><h2>笔记组织方法论</h2></div>
+
+<h3>方案一：极简文件夹法（新手推荐）</h3>
+<div class="tree">
+  <span class="f">📂 我的笔记/</span><br>
+  &nbsp;&nbsp;├── <span class="f">📂 收集箱/</span> <span class="cf">← 新笔记先放这，定期整理</span><br>
+  &nbsp;&nbsp;├── <span class="f">📂 日记/</span><br>
+  &nbsp;&nbsp;├── <span class="f">📂 学习/</span><br>
+  &nbsp;&nbsp;├── <span class="f">📂 工作/</span><br>
+  &nbsp;&nbsp;├── <span class="f">📂 读书/</span><br>
+  &nbsp;&nbsp;├── <span class="f">📂 模板/</span><br>
+  &nbsp;&nbsp;└── <span class="f">📂 附件/</span>
+</div>
+
+<h3>方案二：PARA 方法（通用推荐）</h3>
+<div class="pg">
+  <div class="pc"><div class="pi">🎯</div><h4>P - Projects 项目</h4><p>有截止日的事：准备考试、完成报告。完成后移入归档</p></div>
+  <div class="pc"><div class="pi">🔄</div><h4>A - Areas 领域</h4><p>持续维护的领域：健康、理财、职业发展。没有完成日期</p></div>
+  <div class="pc"><div class="pi">📚</div><h4>R - Resources 资源</h4><p>感兴趣的参考资料：设计灵感、食谱、技术文章</p></div>
+  <div class="pc"><div class="pi">📦</div><h4>A - Archive 归档</h4><p>不再活跃的内容：完成的项目、不再关注的资源</p></div>
+</div>
+
+<h3>方案三：MOC 地图笔记法（进阶）</h3>
+<p>用一篇"索引笔记"链接相关笔记，相当于主题目录页。比文件夹更灵活——一篇笔记可出现在多个 MOC 中。</p>
+<div class="sc">
+  <div class="sc-t">🗺️ MOC 示例</div>
+<pre># 心理学 MOC
+
+## 基础理论
+- [[认知心理学]]
+- [[发展心理学]]
+
+## 应用领域
+- [[认知行为疗法]]
+- [[习惯养成]]
+
+## 读书笔记
+- [[《思考快与慢》]]
+- [[《原子习惯》]]</pre>
+</div>
+
+<div class="co pk">
+  <div class="co-t">🏆 进阶建议</div>
+  <p><strong>第 1 天 ~ 1 个月</strong>：方案一（极简文件夹），先养成写笔记的习惯。</p>
+  <p><strong>1-3 个月后</strong>：迁移到方案二（PARA），管理更多内容。</p>
+  <p><strong>3 个月后</strong>：为重要主题建 MOC 索引笔记。</p>
+  <p><strong>先写起来再说，完美主义是知识管理最大的敌人。</strong></p>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH10 导出与备份 -->
+<!-- ============================================================ -->
+<section class="ch" id="ch10">
+<div class="ch-h"><div class="ch-n c10">10</div><h2>导出与备份</h2></div>
+
+<h3>10.1 导出笔记</h3>
+
+<h4>导出为 PDF</h4>
+<ol class="steps">
+  <li>打开要导出的笔记</li>
+  <li>命令面板（<span class="kbd">Ctrl</span>/<span class="kbd">Cmd</span>+<span class="kbd">P</span>）搜索 <strong>"导出为 PDF"</strong></li>
+  <li>选择页面大小、边距等设置</li>
+  <li>点击"导出"，选择保存位置</li>
+</ol>
+
+<h4>导出为 Word / PPT（需 Pandoc）</h4>
+<ol class="steps">
+  <li>安装 <a href="https://pandoc.org" style="color:var(--purple-lt)">Pandoc</a>（免费的文档转换工具）</li>
+  <li>安装社区插件 <strong>Pandoc Plugin</strong></li>
+  <li>在插件设置中指定 Pandoc 路径</li>
+  <li>命令面板搜索 "Pandoc" → 选择导出格式（docx / pptx / html 等）</li>
+</ol>
+
+<h4>批量导出</h4>
+<p>Obsidian 的笔记就是 <code>.md</code> 纯文本文件，直接复制文件夹就是最简单的"导出"。任何支持 Markdown 的工具（Typora、VS Code、甚至记事本）都能打开。</p>
+
+<h3>10.2 备份策略</h3>
+<div class="co key">
+  <div class="co-t">💾 三重备份方案</div>
+  <p><strong>第一层 · 本地仓库</strong>：笔记本身就在你电脑上，这是自动存在的第一层备份。</p>
+  <p><strong>第二层 · 云盘同步或 Git</strong>：iCloud / OneDrive / Google Drive 实时同步，或 Git 定时提交。相当于实时异地备份。</p>
+  <p><strong>第三层 · 定期压缩备份</strong>：每周/每月把整个仓库文件夹压缩成 .zip，存到移动硬盘或其他位置。</p>
+  <p>纯文本笔记通常只有几十 MB，备份极快。</p>
+</div>
+
+<h4>使用插件自动备份</h4>
+<ol class="steps">
+  <li><strong>Obsidian Git 插件</strong>：设置自动定时提交（如每 30 分钟），推送到 GitHub 私有仓库。免费、完整版本历史、可回滚任何改动。</li>
+  <li><strong>手动备份</strong>：定期把仓库文件夹整体复制或压缩到另一个位置。</li>
+</ol>
+
+<h3>10.3 从其他工具迁移到 Obsidian</h3>
+<ol class="steps">
+  <li>安装官方 <strong>Importer</strong> 插件</li>
+  <li>命令面板搜索 "Importer" → 选择来源（Notion、Evernote、Bear、Apple Notes、Google Keep 等）</li>
+  <li>按提示操作，笔记会自动转换为 Markdown 格式导入仓库</li>
+  <li>纯文本或 Markdown 文件：直接复制粘贴到仓库文件夹即可</li>
+</ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH11 核心插件推荐 -->
+<!-- ============================================================ -->
+<section class="ch" id="ch11">
+<div class="ch-h"><div class="ch-n c11">11</div><h2>核心插件推荐</h2></div>
+
+<h3>11.1 安装社区插件步骤</h3>
+<ol class="steps">
+  <li>打开 <strong>设置</strong>（<span class="kbd">Ctrl</span>/<span class="kbd">Cmd</span>+<span class="kbd">,</span>）</li>
+  <li>找到 <strong>"第三方插件"</strong></li>
+  <li>首次需点 <strong>"关闭安全模式"</strong>，确认警告</li>
+  <li>点 <strong>"浏览"</strong> 打开插件市场</li>
+  <li>搜索插件名称 → 点 <strong>"安装"</strong> → 必须点 <strong>"启用"</strong>！</li>
+</ol>
+
+<h3>11.2 新手必装插件</h3>
+
+<details><summary>📅 Calendar — 日历视图</summary><div class="detail-body">
+  <p><strong>功能</strong>：侧边栏日历，点日期创建/跳转日记。能看到哪些天有日记（小圆点标记）。</p>
+  <p><strong>推荐原因</strong>：和日记功能完美搭配，也支持周记。</p>
+</div></details>
+
+<details><summary>📋 Templater — 高级模板引擎</summary><div class="detail-body">
+  <p><strong>功能</strong>：创建强大的笔记模板，自动插入日期、时间、标题等动态内容。</p>
+  <p><strong>常用变量</strong>：</p>
+  <p><code>&lt;% tp.date.now("YYYY-MM-DD") %&gt;</code> → 插入今天日期</p>
+  <p><code>&lt;% tp.file.title %&gt;</code> → 插入当前笔记名</p>
+  <p><strong>设置</strong>：指定模板文件夹 → 在里面创建模板 → 新建笔记时选"从模板创建"。</p>
+</div></details>
+
+<details><summary>🗂️ Dataview — 笔记数据库查询</summary><div class="detail-body">
+  <p><strong>功能</strong>：把笔记当数据库查询！写简单查询语句，自动生成表格、列表。</p>
+  <p><strong>示例</strong>：自动列出所有读书笔记按评分排序：</p>
+  <p><code>```dataview</code><br><code>TABLE author, rating, status FROM #读书笔记 SORT rating DESC</code><br><code>```</code></p>
+  <p><strong>学习曲线</strong>：中等，先用基本功能再深入。建议用了一个月 Obsidian 之后再尝试。</p>
+</div></details>
+
+<details><summary>✅ Tasks — 任务管理增强</summary><div class="detail-body">
+  <p><strong>功能</strong>：增强待办，支持到期日、优先级、定期任务、全库汇总。</p>
+  <p><strong>示例</strong>：<code>- [ ] 提交报告 📅 2025-01-20 ⏫</code></p>
+</div></details>
+
+<details><summary>🎨 Style Settings — 主题微调</summary><div class="detail-body">
+  <p>为主题提供详细自定义界面：颜色、字体、字号、间距。不需要写 CSS，图形化操作。</p>
+</div></details>
+
+<details><summary>🔍 Omnisearch — 增强搜索</summary><div class="detail-body">
+  <p>更智能的搜索：模糊匹配（打错字也能搜到）、排名更准、速度更快。</p>
+</div></details>
+
+<details><summary>🔗 Obsidian Git — Git 版本管理</summary><div class="detail-body">
+  <p>自动提交到 GitHub，实现版本管理和多设备同步。免费，可回滚任何改动。需要 Git 基础。</p>
+</div></details>
+
+<details><summary>📑 Importer — 笔记导入</summary><div class="detail-body">
+  <p>从 Notion、Evernote、Bear、Apple Notes、Google Keep 等一键导入笔记。</p>
+</div></details>
+
+<div class="co warn">
+  <div class="co-t">⚠️ 安装节奏建议</div>
+  <p><strong>第 1 周</strong>：不装任何插件，先熟悉 Obsidian 自身功能。</p>
+  <p><strong>第 2 周</strong>：装 Calendar + Templater。</p>
+  <p><strong>1 个月后</strong>：按需探索更多。切记不要一次装十几个！控制在 15 个以内。</p>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH12 接入大模型 -->
+<!-- ============================================================ -->
+<section class="ch" id="ch12">
+<div class="ch-h"><div class="ch-n c12">12</div><h2>接入大模型：给 Obsidian 装上 AI 大脑</h2></div>
+
+<p>AI 时代，Obsidian 可以通过插件接入大模型，实现<strong>笔记内直接对话 AI、笔记库智能问答、自动总结润色</strong>等功能。让你的"第二大脑"真正拥有智能。</p>
+
+<h3>12.1 推荐方案：Copilot 插件（首选）</h3>
+<div class="co key">
+  <div class="co-t">🤖 为什么选 Copilot？</div>
+  <p>下载量 44 万+，更新频繁，支持几乎所有主流大模型，免费开源。</p>
+  <p>两大核心模式：<strong>Chat 模式</strong>（直接和 AI 对话）+ <strong>Vault QA 模式</strong>（AI 读取你的整个笔记库回答问题）。</p>
+</div>
+
+<h4>安装与基础配置</h4>
+<ol class="steps">
+  <li>社区插件市场搜索 <strong>"Copilot"</strong> → 安装 → 启用</li>
+  <li>打开 Copilot 设置页面（设置 → 第三方插件 → Copilot）</li>
+  <li>在 <strong>General Settings</strong> 中配置 AI 模型的 API Key</li>
+  <li>侧边栏出现 Copilot 图标，点击即可开始对话</li>
+</ol>
+
+<h4>接入国内大模型（推荐 DeepSeek）</h4>
+<p>DeepSeek 是国内最具性价比的大模型之一，API 价格极低，效果优秀。</p>
+<ol class="steps">
+  <li>前往 <code>platform.deepseek.com</code> 注册账号</li>
+  <li>创建 API Key（充值几块钱就能用很久）</li>
+  <li>回到 Copilot 设置 → 点击 <strong>"Add Custom Model"</strong></li>
+  <li><strong>Provider</strong>：选 Custom 或 OpenAI Compatible</li>
+  <li><strong>Base URL</strong>：填 <code>https://api.deepseek.com/v1</code></li>
+  <li><strong>API Key</strong>：粘贴你的密钥</li>
+  <li><strong>Model</strong>：填 <code>deepseek-chat</code></li>
+  <li>保存，在对话框选择刚添加的模型即可使用</li>
+</ol>
+
+<h4>其他可接入的模型</h4>
+<div class="pg">
+  <div class="pc"><div class="pi">🌟</div><h4>DeepSeek</h4><p>国内首选，便宜好用。无需科学上网。</p></div>
+  <div class="pc"><div class="pi">🔮</div><h4>Kimi / 通义千问</h4><p>国内大模型，兼容 OpenAI 协议，有免费额度。</p></div>
+  <div class="pc"><div class="pi">💎</div><h4>Gemini</h4><p>Google 的模型，有免费 API 额度。需科学上网。</p></div>
+  <div class="pc"><div class="pi">🏠</div><h4>Ollama（本地模型）</h4><p>完全离线，数据不出本机。需要较好的电脑配置。</p></div>
+</div>
+
+<h3>12.2 Vault QA 模式：让 AI 读懂你的笔记库</h3>
+<p>这是 Copilot 最强大的功能——AI 会把你整个笔记库建成向量索引，然后基于你的笔记内容回答问题。</p>
+<ol class="steps">
+  <li>在 Copilot 设置中配置 <strong>Embedding Model</strong>（文本嵌入模型）</li>
+  <li>推荐使用 Gemini 的 <code>text-embedding-004</code>（免费）或 DeepSeek 的嵌入模型</li>
+  <li>对话框切换到 <strong>"Vault QA"</strong> 模式</li>
+  <li>首次使用会对笔记库建立索引（需等待几分钟）</li>
+  <li>索引完成后，你可以问"我上次读的关于习惯养成的书有什么关键要点？"等问题</li>
+</ol>
+
+<h3>12.3 其他 AI 插件简介</h3>
+<details><summary>Text Generator — 文本生成</summary><div class="detail-body">
+  <p>在笔记中直接让 AI 续写、扩写、总结。选中文字后触发，结果直接写入笔记。适合写作场景。</p>
+</div></details>
+<details><summary>Smart Connections — 智能关联</summary><div class="detail-body">
+  <p>用 AI 分析笔记相似度，自动推荐相关笔记。帮你发现知识之间的隐藏联系。</p>
+</div></details>
+<details><summary>Custom Frames — 嵌入网页</summary><div class="detail-body">
+  <p>在 Obsidian 侧边栏中直接嵌入 ChatGPT、Kimi、秘塔等网页版 AI 工具，不用离开 Obsidian。</p>
+</div></details>
+
+<div class="co tip">
+  <div class="co-t">✅ AI 使用建议</div>
+  <p><strong>新手先跳过这章</strong>。先学会用 Obsidian 本身，再引入 AI 增强。</p>
+  <p>AI 是锦上添花，不是雪中送炭。笔记库内容越丰富，AI 才越有用。</p>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH13 Web Clipper -->
+<!-- ============================================================ -->
+<section class="ch" id="ch13">
+<div class="ch-h"><div class="ch-n c13">13</div><h2>配置 Obsidian Web Clipper</h2></div>
+
+<p>Web Clipper 是 Obsidian 官方推出的<strong>免费浏览器剪藏插件</strong>，可以把网页内容一键保存到你的 Obsidian 笔记库中，自动转换为 Markdown 格式，排版整齐，还支持 AI 自动总结。</p>
+
+<h3>13.1 安装 Web Clipper</h3>
+<ol class="steps">
+  <li>打开浏览器访问 <code>obsidian.md/clipper</code></li>
+  <li>根据你的浏览器选择对应版本（支持 Chrome、Edge、Firefox、Safari）</li>
+  <li><strong>Chrome / Edge 用户</strong>：点击跳转到 Chrome 应用商店，安装扩展</li>
+  <li><strong>Safari 用户（Mac/iPhone）</strong>：在 App Store 搜索 "Obsidian Web Clipper" 安装</li>
+  <li>安装后浏览器工具栏出现 Obsidian 宝石图标</li>
+</ol>
+
+<h3>13.2 基础配置</h3>
+<ol class="steps">
+  <li>点击浏览器工具栏的 Obsidian Web Clipper 图标</li>
+  <li>进入插件设置页面</li>
+  <li><strong>选择 Vault</strong>：指定要保存到哪个仓库</li>
+  <li><strong>笔记位置</strong>：填入保存剪藏笔记的文件夹名（默认 <code>Clippings</code>，可改为中文如"剪藏"）</li>
+  <li>基础配置完成！现在就可以在网页上点击图标 → <strong>"Add to Obsidian"</strong> 保存网页了</li>
+</ol>
+
+<div class="co key">
+  <div class="co-t">💡 Web Clipper 的核心优势</div>
+  <p><strong>完全免费</strong>，官方出品，开源可信。</p>
+  <p><strong>自动转 Markdown</strong>：保存的网页自动转换为 Markdown 格式，排版清晰。</p>
+  <p><strong>保留元数据</strong>：自动提取文章标题、来源网址、创建时间等属性。</p>
+  <p><strong>数据在本地</strong>：剪藏内容直接存入你的本地仓库，不经过任何第三方服务器。</p>
+  <p><strong>支持高亮</strong>：可以先在网页上高亮选中内容，剪藏时只保存高亮部分。</p>
+</div>
+
+<h3>13.3 自定义模板</h3>
+<p>Web Clipper 支持自定义剪藏模板，可以控制保存的格式和内容。</p>
+<ol class="steps">
+  <li>进入 Web Clipper 设置 → 选择"Default"模板或新建模板</li>
+  <li>可以自定义笔记名称格式、Properties 字段、正文内容</li>
+  <li>常用变量：<code>{{title}}</code>（标题）、<code>{{url}}</code>（网址）、<code>{{date}}</code>（日期）、<code>{{content}}</code>（正文）</li>
+  <li>支持按网站自动匹配模板（如知乎用一套模板，微信公众号用另一套）</li>
+</ol>
+
+<h3>13.4 接入 AI 自动总结（进阶）</h3>
+<p>Web Clipper 内置了"解释器"功能，可以接入 AI 在剪藏时自动生成摘要、提取标签。</p>
+<ol class="steps">
+  <li>Web Clipper 设置 → 找到 <strong>"Interpreter"（解释器）</strong> 设置</li>
+  <li>点击"添加提供者" → 选择 AI 模型（推荐 DeepSeek，便宜好用）</li>
+  <li>填入 API Key 和模型名称</li>
+  <li>配置解释器提示词，如"请用中文总结这篇文章的核心要点，不超过 200 字"</li>
+  <li>剪藏时勾选"使用解释器"，AI 会自动在笔记中生成摘要</li>
+</ol>
+
+<div class="co tip">
+  <div class="co-t">✅ 剪藏工作流建议</div>
+  <p>① 剪藏后给笔记加上 <code>#待整理</code> 标签，定期回顾和整理。</p>
+  <p>② 不要只是"收藏"，要在剪藏的基础上写自己的思考和批注。</p>
+  <p>③ 用 <code>[[双向链接]]</code> 把剪藏内容和你已有的笔记联系起来。</p>
+  <p>④ 搭配 Dataview 插件，可以自动生成"待读清单""已读清单"等列表。</p>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH14 快捷键、工作流与 FAQ -->
+<!-- ============================================================ -->
+<section class="ch" id="ch14">
+<div class="ch-h"><div class="ch-n c14">14</div><h2>快捷键、工作流与常见问题</h2></div>
+
+<h3>14.1 必备快捷键</h3>
+<p>Windows 快捷键，macOS 把 Ctrl 换成 Cmd。</p>
+
+<h4>📂 文件操作</h4>
+<div class="sg">
+  <div class="si"><span class="sl">新建笔记</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">N</span></div></div>
+  <div class="si"><span class="sl">快速切换笔记</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">O</span></div></div>
+  <div class="si"><span class="sl">命令面板</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">P</span></div></div>
+  <div class="si"><span class="sl">全局搜索</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">Shift</span><span class="kbd">F</span></div></div>
+  <div class="si"><span class="sl">打开设置</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">,</span></div></div>
+</div>
+
+<h4>✏️ 编辑操作</h4>
+<div class="sg">
+  <div class="si"><span class="sl">加粗</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">B</span></div></div>
+  <div class="si"><span class="sl">斜体</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">I</span></div></div>
+  <div class="si"><span class="sl">插入链接</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">K</span></div></div>
+  <div class="si"><span class="sl">撤销 / 重做</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">Z</span>/<span class="kbd">Y</span></div></div>
+  <div class="si"><span class="sl">删除整行</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">Shift</span><span class="kbd">K</span></div></div>
+</div>
+
+<h4>🪟 界面操作</h4>
+<div class="sg">
+  <div class="si"><span class="sl">切换编辑/阅读</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">E</span></div></div>
+  <div class="si"><span class="sl">关系图谱</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">G</span></div></div>
+  <div class="si"><span class="sl">放大/缩小字体</span><div class="sk"><span class="kbd">Ctrl</span><span class="kbd">+</span>/<span class="kbd">-</span></div></div>
+</div>
+
+<div class="co key">
+  <div class="co-t">🎯 只记三个就够</div>
+  <p><span class="kbd">Ctrl</span>+<span class="kbd">N</span> — 新建（<strong>N</strong>ew）</p>
+  <p><span class="kbd">Ctrl</span>+<span class="kbd">O</span> — 打开/切换（<strong>O</strong>pen）</p>
+  <p><span class="kbd">Ctrl</span>+<span class="kbd">P</span> — 命令面板，不知道怎么做就搜这里（<strong>P</strong>alette）</p>
+</div>
+
+<h3>14.2 工作流示例</h3>
+
+<div class="sc">
+  <div class="sc-t">📖 读书笔记工作流</div>
+<pre>1. 创建读书笔记模板（Properties + 固定章节）
+2. 开始新书 → 从模板创建 → 填写信息
+3. 边读边记 → 用 [[]] 链接已有知识
+4. 读完 → 更新状态 → 写总结 → 加入阅读 MOC
+5. Dataview 自动汇总"我的阅读清单"</pre>
+</div>
+
+<div class="sc">
+  <div class="sc-t">🎓 学生学习工作流</div>
+<pre>1. 上课 → 快速记录要点（不求完美）
+2. 课后 → 整理补充 → 重要概念建独立笔记
+3. 用 [[]] 将概念互相关联
+4. 考前 → 打开课程 MOC → 图谱发现知识联系
+5. 不同课程知识交叉引用，知识网络越来越丰富</pre>
+</div>
+
+<h3>14.3 常见问题 FAQ</h3>
+
+<details><summary>Q：Obsidian 真的免费吗？</summary><div class="detail-body">
+  <p>个人使用完全免费，所有功能和插件都免费。付费项只有 Sync（$4-5/月）和 Publish（$8-10/月），可选不买。从 2026 年起商业使用也免费。</p>
+</div></details>
+
+<details><summary>Q：怎么从 Notion / 印象笔记迁移？</summary><div class="detail-body">
+  <p>安装 Importer 插件 → 命令面板搜"Importer" → 选来源 → 按提示操作。纯文本文件直接复制到仓库即可。</p>
+</div></details>
+
+<details><summary>Q：怎么插入图片？</summary><div class="detail-body">
+  <p>① Ctrl+V 粘贴 ② 直接拖拽 ③ <code>![[图片.png]]</code>。建议在设置中指定附件文件夹统一存放。</p>
+</div></details>
+
+<details><summary>Q：文件夹 vs 标签 vs 双向链接怎么选？</summary><div class="detail-body">
+  <p>文件夹管物理位置（大分类），标签管属性分类（可多个），链接管知识关系。三者不互斥，建议同时用。详见第 8 章。</p>
+</div></details>
+
+<details><summary>Q：笔记多了会卡吗？</summary><div class="detail-body">
+  <p>不会。纯文本极轻量。可能影响性能的因素：插件太多（控制在 15 个内）、单篇太长（超 5000 字建议拆分）。</p>
+</div></details>
+
+<details><summary>Q：数据安全吗？会被上传吗？</summary><div class="detail-body">
+  <p>非常安全。本地优先，不上传任何服务器（除非你主动设置同步）。社区插件开源可审查。如果用 Sync，数据有端到端加密。</p>
+</div></details>
+
+<details><summary>Q：可以多人协作吗？</summary><div class="detail-body">
+  <p>原生不支持实时协作。可通过 Sync 的共享仓库、共享云盘或 Git 变通。如果实时协作是刚需，建议 Notion。</p>
+</div></details>
+
+<details><summary>Q：手机端好用吗？</summary><div class="detail-body">
+  <p>iPhone/iPad 版体验不错，Android 版也在持续改进。手机端适合轻量输入和查阅，深度编辑建议在电脑上完成。</p>
+</div></details>
+
+<h3>14.4 新手 30 天行动清单</h3>
+<ol class="steps">
+  <li><strong>第 1 天</strong>：安装 Obsidian → 创建仓库 → 设中文 → 写第一篇笔记</li>
+  <li><strong>第 2-3 天</strong>：练习 Markdown（标题、加粗、列表），创建 3-5 篇笔记</li>
+  <li><strong>第 4-5 天</strong>：学会 [[双向链接]]，笔记间建立联系，打开关系图谱</li>
+  <li><strong>第 6-7 天</strong>：开启日记插件，开始每天写日记</li>
+  <li><strong>第 2 周</strong>：安装 Calendar 插件，养成日记习惯。建文件夹组织笔记</li>
+  <li><strong>第 3 周</strong>：安装 Templater，创建第一个模板。尝试标签系统</li>
+  <li><strong>第 4 周</strong>：回顾笔记补链接。创建第一个 MOC 索引。安装 Web Clipper</li>
+  <li><strong>第 2 个月起</strong>：你已是熟手！探索 Dataview、AI 插件等进阶功能</li>
+</ol>
+
+<div class="co pk">
+  <div class="co-t">🏆 最最重要的话</div>
+  <p>工具只是工具，<strong>最好的笔记系统是你真正在用的那个</strong>。</p>
+  <p>不要追求完美——先写起来，边写边调整。</p>
+  <p>不要被插件淹没——先用好核心功能。</p>
+  <p>不要和别人比——你的知识体系独一无二。</p>
+  <p>享受建造"第二大脑"的过程吧！</p>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">由策略人藏锋精心制作 ✨ 14 章节 · 80+ 步骤 · 覆盖从零到精通。祝 Obsidian 之旅愉快！</footer>
+
+<script>
+const ss=document.querySelectorAll('.ch'),ns=document.querySelectorAll('.pnav a');
+const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;ns.forEach(n=>{n.classList.toggle('active',n.getAttribute('href')==='#'+id)})}})},{rootMargin:'-15% 0px -75% 0px'});
+ss.forEach(s=>ob.observe(s));
+</script>
+</body>
+</html>
